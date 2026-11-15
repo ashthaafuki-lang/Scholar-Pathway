@@ -3,6 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import authRoutes from "./routes/auth.js";
 import connectDB from "./config/db.js";
+import institutionApplicationRoutes from "./routes/institutionApplicationRoutes.js";
 
 dotenv.config();
 
@@ -22,7 +23,7 @@ app.get('/', (req, res) => {
 // app.use("/api/auth/register", authRoutes);
 
 app.use("/api/auth", authRoutes);
-
+app.use("/api/institution-applications", institutionApplicationRoutes);
 // Test API route
 app.get("/api/test", (req, res) => {
   res.json({
