@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './Register.css';
+import PathwayLottie from "../../components/PathwayLottie/PathwayLottie.jsx";
 
 const DISTRICTS = [
   'Ampara', 'Anuradhapura', 'Badulla', 'Batticaloa', 'Colombo',
@@ -32,10 +33,10 @@ function Register() {
   function handleChange(e) {
     const { name, value, type, checked } = e.target;
 
-    setForm({
-      ...form,
+    setForm((prevForm) => ({
+      ...prevForm,
       [name]: type === 'checkbox' ? checked : value,
-    });
+    }));
   }
 
   function validate() {
@@ -115,7 +116,20 @@ function Register() {
 
       setMessage('Registration successful! Please login.');
 
-      // Go to Login page after successful registration
+      // Clear all registration form details
+      setForm({
+        fullName: '',
+        email: '',
+        phone: '',
+        district: '',
+        password: '',
+        confirmPassword: '',
+        terms: false,
+      });
+
+      setShowPassword(false);
+      setErrors({});
+
       setTimeout(() => {
         navigate('/login');
       }, 1000);
@@ -129,8 +143,10 @@ function Register() {
 
   return (
     <div className="reg-page">
+
       <div className="reg-left">
         <h2>Start your journey today</h2>
+
         <p>
           Create a free account to save courses, track scholarships
           and get guidance after O/L and A/L.
@@ -142,11 +158,16 @@ function Register() {
           <li>✓ Ask the AI Career Guide</li>
         </ul>
 
-        <div className="reg-emoji">🎓 📚 🏛️</div>
+        <PathwayLottie />
       </div>
 
       <div className="reg-right">
-        <form className="reg-box" onSubmit={handleSubmit} noValidate>
+        <form
+          className="reg-box"
+          onSubmit={handleSubmit}
+          noValidate
+          autoComplete="off"
+        >
           <h1>Create your account</h1>
 
           <p className="reg-small">
@@ -158,15 +179,19 @@ function Register() {
           )}
 
           <div className="reg-grid">
+
             <div className="reg-full">
               <label>Full name</label>
+
               <input
                 type="text"
                 name="fullName"
-                placeholder="Nimali Perera"
+                placeholder="Enter your full name"
                 value={form.fullName}
                 onChange={handleChange}
+                autoComplete="off"
               />
+
               {errors.fullName && (
                 <p className="reg-error">{errors.fullName}</p>
               )}
@@ -174,13 +199,16 @@ function Register() {
 
             <div>
               <label>Email address</label>
+
               <input
                 type="email"
                 name="email"
                 placeholder="you@example.com"
                 value={form.email}
                 onChange={handleChange}
+                autoComplete="off"
               />
+
               {errors.email && (
                 <p className="reg-error">{errors.email}</p>
               )}
@@ -188,44 +216,33 @@ function Register() {
 
             <div>
               <label>Phone number</label>
+
               <input
                 type="tel"
                 name="phone"
                 placeholder="0771234567"
                 value={form.phone}
                 onChange={handleChange}
+                autoComplete="off"
               />
+
               {errors.phone && (
                 <p className="reg-error">{errors.phone}</p>
               )}
             </div>
 
             <div>
-              <label>District</label>
-              <select
-                name="district"
-                value={form.district}
-                onChange={handleChange}
-              >
-                <option value="">Select district</option>
-                {DISTRICTS.map((d) => (
-                  <option key={d} value={d}>{d}</option>
-                ))}
-              </select>
-              {errors.district && (
-                <p className="reg-error">{errors.district}</p>
-              )}
-            </div>
-
-            <div>
               <label>Password</label>
+
               <input
                 type={showPassword ? 'text' : 'password'}
                 name="password"
                 placeholder="At least 8 characters"
                 value={form.password}
                 onChange={handleChange}
+                autoComplete="new-password"
               />
+
               {errors.password && (
                 <p className="reg-error">{errors.password}</p>
               )}
@@ -233,17 +250,43 @@ function Register() {
 
             <div>
               <label>Confirm password</label>
+
               <input
                 type={showPassword ? 'text' : 'password'}
                 name="confirmPassword"
                 placeholder="Repeat your password"
                 value={form.confirmPassword}
                 onChange={handleChange}
+                autoComplete="new-password"
               />
+
               {errors.confirmPassword && (
                 <p className="reg-error">{errors.confirmPassword}</p>
               )}
             </div>
+
+             <div>
+              <label>District</label>
+
+              <select
+                name="district"
+                value={form.district}
+                onChange={handleChange}
+              >
+                <option value="">Select district</option>
+
+                {DISTRICTS.map((d) => (
+                  <option key={d} value={d}>
+                    {d}
+                  </option>
+                ))}
+              </select>
+
+              {errors.district && (
+                <p className="reg-error">{errors.district}</p>
+              )}
+            </div>
+
           </div>
 
           <label className="reg-check">
@@ -280,8 +323,10 @@ function Register() {
           <p className="reg-small center">
             Already have an account? <Link to="/login">Login</Link>
           </p>
+
         </form>
       </div>
+
     </div>
   );
 }

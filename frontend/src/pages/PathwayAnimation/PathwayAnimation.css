@@ -1,0 +1,76 @@
+.pw-wrap {
+  width: 100%;
+  max-width: 520px;
+  margin-top: 32px;
+}
+.pw-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* moving dashed road */
+.pw-road {
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 4 14;
+  animation: pw-dash 1.4s linear infinite;
+}
+@keyframes pw-dash {
+  to { stroke-dashoffset: -36; }
+}
+
+/* milestone nodes pop in one by one */
+.pw-node {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pw-pop 0.6s ease forwards;
+  animation-delay: var(--d);
+}
+@keyframes pw-pop {
+  0%   { opacity: 0; transform: scale(0.3); }
+  70%  { opacity: 1; transform: scale(1.15); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.pw-dot  { fill: rgba(255, 255, 255, 0.15); stroke: #fff; stroke-width: 2; }
+.pw-ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.5);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pw-pulse 2.4s ease-out infinite;
+}
+@keyframes pw-pulse {
+  0%   { transform: scale(1);   opacity: 0.8; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+.pw-label {
+  fill: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* student bobbing while walking */
+.pw-student text {
+  animation: pw-bob 0.6s ease-in-out infinite alternate;
+}
+@keyframes pw-bob {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-5px); }
+}
+
+/* floating decorations */
+.pw-float { font-size: 20px; animation: pw-float 4s ease-in-out infinite; }
+.pw-float.f2 { animation-delay: 1s; }
+.pw-float.f3 { animation-delay: 2s; }
+@keyframes pw-float {
+  0%, 100% { transform: translateY(0);   opacity: 0.6; }
+  50%      { transform: translateY(-12px); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pw-road, .pw-ring, .pw-student text, .pw-float { animation: none; }
+}

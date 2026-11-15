@@ -1,6 +1,7 @@
+import { Link } from 'react-router-dom';
 import './Home.css';
 
-/* ---------- data (later you can load this from your API) ---------- */
+/* ---------- data ---------- */
 const STATS = [
   ['120+', 'Institutions (sample)'],
   ['800+', 'Courses (sample)'],
@@ -44,33 +45,47 @@ function HeroIllustration() {
 export default function Home() {
   return (
     <main id="top">
+
       {/* HERO */}
       <div className="hero">
         <div className="wrap">
+
           <div className="visual" aria-hidden="true">
             <div className="ribbon r1" />
             <div className="ribbon r2" />
-            <div className="photo"><HeroIllustration /></div>
+            <div className="photo">
+              <HeroIllustration />
+            </div>
           </div>
 
           <div>
-            <h1>Discover Your Future. <span>Build Your Path.</span></h1>
+            <h1>
+              Discover Your Future. <span>Build Your Path.</span>
+            </h1>
+
             <p className="l">
               Your complete guide to education and career opportunities after O/L and A/L.
             </p>
+
             <div className="who">
-              <a href="#">
+
+              {/* Institution */}
+              <Link to="/institution-application">
                 <i>🏛️</i>
                 <b>I'm an institution</b>
                 <span>Promote your courses</span>
-              </a>
-              <a href="#">
+              </Link>
+
+              {/* Student */}
+              <Link to="/register">
                 <i>🎓</i>
                 <b>I'm a student</b>
-                <span>Start course search</span>
-              </a>
+                <span>Create your student account</span>
+              </Link>
+
             </div>
           </div>
+
         </div>
       </div>
 
@@ -95,6 +110,7 @@ export default function Home() {
             <h2>Find your perfect course</h2>
             <p>Find and compare all your study options in one place.</p>
           </div>
+
           <div className="portals">
             {PORTALS.map(([title, text]) => (
               <a className="portal" href="#" key={title}>
@@ -120,10 +136,14 @@ export default function Home() {
                 paths. Suggestions are guidance, not verified admission requirements.
               </p>
             </div>
-            <a className="btn" href="#">Ask AI Career Guide</a>
+
+            <a className="btn" href="#">
+              Ask AI Career Guide
+            </a>
           </div>
         </div>
       </section>
+
     </main>
   );
 }

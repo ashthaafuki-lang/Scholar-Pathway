@@ -1,0 +1,55 @@
+/* White Back Button */
+.auth-back {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #2563EB;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+}
+
+.auth-back:hover {
+  background: #EFF6FF;
+}
+
+/* Login and Register Navbar */
+.auth-nav {
+  position: relative;
+}
+
+/* Back Button - Far Left */
+.auth-nav .auth-back {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 38px;
+  height: 38px;
+
+  background: #2563EB;
+  color: #FFFFFF;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 24px;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 10;
+}
+
+.auth-nav .auth-back:hover {
+  background: #1D4ED8;
+}

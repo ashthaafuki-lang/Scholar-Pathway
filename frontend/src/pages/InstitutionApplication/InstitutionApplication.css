@@ -1,0 +1,157 @@
+
+.institution-page {
+  min-height: 100vh;
+  padding: 65px 20px;
+  background: #f4f7fc;
+}
+
+.institution-container {
+  max-width: 900px;
+  margin: auto;
+}
+
+.institution-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.institution-heading span {
+  color: #2563eb;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+.institution-heading h1 {
+  font-size: 38px;
+  color: #142b4d;
+  margin: 12px 0;
+}
+
+.institution-heading p {
+  color: #64748b;
+  line-height: 1.7;
+}
+
+.institution-form {
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 8px 35px rgba(0,0,0,.06);
+}
+
+.institution-form h2 {
+  color: #142b4d;
+  margin-bottom: 8px;
+}
+
+.institution-form > p {
+  color: #64748b;
+  margin-bottom: 28px;
+}
+
+.institution-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.institution-grid label {
+  display: block;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+.institution-grid input,
+.institution-grid textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.institution-grid input:focus,
+.institution-grid textarea:focus {
+  border-color: #2563eb;
+}
+
+.institution-full {
+  grid-column: 1 / -1;
+}
+
+.institution-grid textarea {
+  resize: vertical;
+}
+
+.institution-consent {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 25px 0;
+  color: #475569;
+  font-size: 14px;
+}
+
+.institution-submit {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.institution-submit:hover {
+  background: #1d4ed8;
+}
+
+/* Disabled button while submitting */
+.institution-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Success message */
+.institution-success {
+  background: #dcfce7;
+  color: #166534;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+/* Error message */
+.institution-error {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+  .institution-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .institution-full {
+    grid-column: auto;
+  }
+
+  .institution-form {
+    padding: 22px;
+  }
+
+  .institution-heading h1 {
+    font-size: 29px;
+  }
+}

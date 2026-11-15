@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './Login.css';
+import PathwayLottie from "../../components/PathwayLottie/PathwayLottie.jsx";
 
 function Login() {
   const navigate = useNavigate();
@@ -38,33 +39,33 @@ function Login() {
     try {
       setLoading(true);
 
-      const response = await fetch('http://localhost:5000/api/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          email: email.trim().toLowerCase(),
-          password,
-        }),
-      });
+      const response = await fetch(
+        'http://localhost:5000/api/auth/login',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            email: email.trim().toLowerCase(),
+            password,
+          }),
+        }
+      );
 
       const data = await response.json();
-      console.log("LOGIN RESPONSE:", data);
-      console.log("USER ROLE:", data.user?.role);
-
 
       if (!response.ok) {
         throw new Error(data.message || 'Login failed');
       }
 
-      // Save JWT token and user information
+      // Save authentication information
       localStorage.setItem('token', data.token);
       localStorage.setItem('user', JSON.stringify(data.user));
 
       setMessage('Login successful!');
 
-      // Role-based redirect
+      // Redirect according to user role
       if (data.user.role === 'student') {
         navigate('/student/dashboard');
       } else if (data.user.role === 'institution') {
@@ -84,18 +85,26 @@ function Login() {
 
   return (
     <div className="login-page">
+
       <div className="login-left">
         <h2>Your Future Starts Here!</h2>
+
         <p>
           Log in to save courses and scholarships and get guidance
           after O/L and A/L.
         </p>
-        <div className="login-emoji">🎓 📚 🏛️</div>
+
+        <PathwayLottie />
       </div>
 
       <div className="login-right">
-        <form className="login-box" onSubmit={handleSubmit}>
+        <form
+          className="login-box"
+          onSubmit={handleSubmit}
+          autoComplete="off"
+        >
           <h1>Welcome back</h1>
+
           <p className="login-small">
             Log in to your Scholar Pathway account
           </p>
@@ -105,24 +114,32 @@ function Login() {
           )}
 
           <label>Email</label>
+
           <input
             type="email"
+            name="email"
             placeholder="you@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            autoComplete="off"
           />
+
           {errors.email && (
             <p className="login-error">{errors.email}</p>
           )}
 
           <label>Password</label>
+
           <div className="password-row">
             <input
               type={showPassword ? 'text' : 'password'}
+              name="password"
               placeholder="Enter your password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              autoComplete="new-password"
             />
+
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
@@ -130,15 +147,20 @@ function Login() {
               {showPassword ? 'Hide' : 'Show'}
             </button>
           </div>
+
           {errors.password && (
             <p className="login-error">{errors.password}</p>
           )}
 
           <div className="login-options">
             <label className="remember">
-              <input type="checkbox" /> Remember me
+              <input type="checkbox" />
+              Remember me
             </label>
-            <Link to="/forgot-password">Forgot password?</Link>
+
+            <Link to="/forgot-password">
+              Forgot password?
+            </Link>
           </div>
 
           <button
@@ -152,8 +174,10 @@ function Login() {
           <p className="login-small center">
             New here? <Link to="/register">Create an account</Link>
           </p>
+
         </form>
       </div>
+
     </div>
   );
 }

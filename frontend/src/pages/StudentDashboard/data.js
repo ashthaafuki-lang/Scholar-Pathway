@@ -1,6 +1,7 @@
 // All sample data in one place. The names come from your Scholar Pathway pages.
 // Later you can replace these arrays with data loaded from your API.
 
+
 export const OL_SUBJECTS = [
   ['language', 'First language (Sinhala / Tamil)'],
   ['religion', 'Religion'],
@@ -8,13 +9,46 @@ export const OL_SUBJECTS = [
   ['maths', 'Mathematics'],
   ['science', 'Science'],
   ['history', 'History'],
-  ['b1', 'Basket subject 1'],
-  ['b2', 'Basket subject 2'],
-  ['b3', 'Basket subject 3'],
 ];
 
-export const OL_GRADES = ['A', 'B', 'C', 'S', 'W']; // W = not passed
-export const AL_GRADES = ['A', 'B', 'C', 'S', 'F']; // F = not passed
+export const OL_BASKETS = {
+  b1: {
+    label: 'Basket 1',
+    subjects: [
+      'Geography',
+      'Civic Education',
+      'Business & Accounting Studies',
+      'Entrepreneurship Studies',
+      'Second Language (Sinhala / Tamil)',
+    ],
+  },
+
+  b2: {
+    label: 'Basket 2',
+    subjects: [
+      'Art',
+      'Music (Oriental / Western / Carnatic)',
+      'Dancing (Oriental / Bharatha)',
+      'Drama & Theatre',
+    ],
+  },
+
+  b3: {
+    label: 'Basket 3',
+    subjects: [
+      'Information & Communication Technology (ICT)',
+      'Agriculture & Food Technology',
+      'Home Economics',
+      'Health & Physical Education',
+      'Design & Technology',
+      'Communication & Media Studies',
+    ],
+  },
+};
+
+export const OL_GRADES = ['A', 'B', 'C', 'S', 'W'];
+export const AL_GRADES = ['A', 'B', 'C', 'S', 'F'];
+
 
 export const STREAMS = {
   'Physical Science': ['Combined Mathematics', 'Physics', 'Chemistry', 'ICT'],
