@@ -46,6 +46,11 @@ export async function register(req, res, next) {
 
     const user = await User.create(clean);
 
+    console.log("REGISTER SUCCESS");
+    console.log("User ID:", user._id);
+    console.log("Database:", User.db.name);
+    console.log("Collection:", User.collection.name);
+
     res.status(201).json({
       token: makeToken(user),
       user: publicUser(user),

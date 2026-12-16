@@ -221,26 +221,70 @@
 
 
 
-import express from 'express';
+import express from "express";
+
 import {
   register,
   login,
-} from '../controllers/authController.js';
-import { protect } from '../middleware/authMiddleware.js';
+} from "../controllers/authController.js";
+
+import {
+  protect,
+  authorize,
+} from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
 // REGISTER
-router.post('/register', register);
+router.post("/register", register);
 
 // LOGIN
-router.post('/login', login);
+router.post("/login", login);
 
 // GET LOGGED-IN USER
-router.get('/me', protect, async (req, res) => {
+router.get("/me", protect, async (req, res) => {
   res.status(200).json({
     user: req.user,
   });
 });
+
+// STUDENT ONLY
+router.get(
+  "/student",
+  protect,
+  authorize("student"),
+  (req, res) => {
+    res.status(200).json({
+      message: "Student access granted",
+      user: req.user,
+    });
+  }
+);
+
+// INSTITUTION ONLY
+router.get(
+  "/institution",
+  protect,
+  authorize("institution"),
+  (req, res) => {
+    res.status(200).json({
+      message: "Institution access granted",
+      user: req.user,
+    });
+  }
+);
+
+// ADMIN ONLY
+router.get(
+  "/admin",
+  protect,
+  authorize("admin"),
+  (req, res) => {
+    res.status(200).json({
+      message: "Admin access granted",
+      user: req.user,
+    });
+  }
+);
 
 export default router;
