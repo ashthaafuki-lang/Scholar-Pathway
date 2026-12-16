@@ -40,7 +40,7 @@ function Login() {
       setLoading(true);
 
       const response = await fetch(
-        'http://localhost:5000/api/auth/login',
+        `${import.meta.env.VITE_API_URL}/api/auth/login`,
         {
           method: 'POST',
           headers: {
@@ -54,6 +54,9 @@ function Login() {
       );
 
       const data = await response.json();
+
+      console.log('LOGIN RESPONSE:', data);
+      console.log('USER ROLE:', data.user?.role);
 
       if (!response.ok) {
         throw new Error(data.message || 'Login failed');

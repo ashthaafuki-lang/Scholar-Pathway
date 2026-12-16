@@ -37,7 +37,7 @@ export default function InstitutionApplication() {
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/institution-applications',
+        `${import.meta.env.VITE_API_URL}/api/institution-applications`,
         {
           method: 'POST',
           headers: {
